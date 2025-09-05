@@ -75,7 +75,7 @@ def train_lora():
     scheduler = DDPMScheduler.from_pretrained(model_id, subfolder="scheduler")
 
     # Load dataset
-    df = pd.read_csv("/home/arun/PycharmProjects/AppdeftAsisgnment/diffusers/train_nike/captions.csv")
+    df = pd.read_csv("/home/arun/PycharmProjects/AppdeftAsisgnment/Custom/train/captions.csv")
 
     transforms_list = transforms.Compose([
         transforms.Resize((512, 512)),
@@ -86,7 +86,7 @@ def train_lora():
 
     dataset = ImageCaptionDataset(
         df,
-        image_folder="/home/arun/PycharmProjects/AppdeftAsisgnment/diffusers/train_nike/",
+        image_folder="/home/arun/PycharmProjects/AppdeftAsisgnment/Custom/train/",
         transform=transforms_list,
         tokenizer=tokenizer
     )
@@ -96,7 +96,7 @@ def train_lora():
 
     # Training loop
     unet.train()
-    for epoch in range(5):
+    for epoch in range():
         total_loss = 0
         progress_bar = tqdm(dataloader, desc=f"Epoch {epoch + 1}/5")
 
@@ -132,15 +132,15 @@ def train_lora():
             progress_bar.set_postfix({"loss": f"{loss.item():.4f}"})
 
             # Limit training for CPU testing
-            if step >= 20:
+            if step >= 80:
                 break
 
         avg_loss = total_loss / min(len(dataloader), 21)
         print(f"Epoch {epoch + 1} completed - Average Loss: {avg_loss:.4f}")
 
     # Save LoRA weights
-    os.makedirs("./lora_output_cpu", exist_ok=True)
-    unet.save_pretrained("./lora_output_cpu")
+    os.makedirs("./lora_output_cpu_1", exist_ok=True)
+    unet.save_pretrained("./lora_output_cpu_1")
 
     #unet.save_attn_procs("./lora_output_cpu")
 
@@ -148,7 +148,7 @@ def train_lora():
     # # create a dummy pipeline to use the save helper
     # pipe = StableDiffusionPipeline.from_pretrained(model_id, torch_dtype=torch.float32)
     # pipe.save_lora_weights("lora_output_cpu", unet_lora_layers=lora_state_dict)
-    print("✅ LoRA weights saved to ./lora_output_cpu")
+    print("✅ LoRA weights saved to ./lora_output_cpu_1")
 
 
 if __name__ == "__main__":
