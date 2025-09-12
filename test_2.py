@@ -11,17 +11,16 @@ pipe = StableDiffusionXLPipeline.from_pretrained(
     torch_dtype=dtype,
     use_safetensors=True
 )
-pipe.load_lora_weights("lora_output_cpu_1")
+pipe.load_lora_weights("lora_output_cpu_2")
 pipe.to(device)
 
 # Explicitly structured prompts
-positive_prompt = """
-A clean product shot of two shoes side by side,
-left shoe matte black, right shoe bright red,
-professional white seamless background,
-even studio lighting, sharp focus,
-no overlap, distinct separation,
-8K resolution commercial photography
+# positive_prompt = """
+# Two slip-on shoes side by side, left shoe vibrant red, right shoe pure white, separated clearly with no overlap, minimal contemporary design, on a pure white seamless surface, soft shadow underneath, crisp edges, commercial catalog image quality.
+# """
+
+positive_prompt =   """
+Group shot of three casual sneakers: one black, one red, one white, neatly arranged in a row on a glossy white studio backdrop, high-resolution, natural shadows, high key lighting, sharp focus, realistic texture, no text or graphics.
 """
 
 negative_prompt = """
@@ -40,4 +39,4 @@ image = pipe(
     width=1024
 ).images[0]
 
-image.save("clean_black_red_shoes_without_nike_word.png")
+image.save("clean_black_red_shoes_without_nike_word_2.1.png")

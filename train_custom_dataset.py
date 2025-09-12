@@ -6,7 +6,6 @@ from torchvision import transforms
 from PIL import Image
 import pandas as pd
 from tqdm import tqdm
-
 from diffusers import DDPMScheduler, UNet2DConditionModel, AutoencoderKL
 from transformers import CLIPTextModel, CLIPTokenizer
 from peft import LoraConfig, get_peft_model
@@ -46,7 +45,8 @@ class ImageCaptionDataset(Dataset):
 
 def train_lora():
     device = "cpu"
-    model_id = "CompVis/stable-diffusion-v1-4"
+    # model_id = "CompVis/stable-diffusion-v1-4"
+    model_id = "stabilityai/stable-diffusion-xl-base-1.0"
 
     # Load components
     tokenizer = CLIPTokenizer.from_pretrained(model_id, subfolder="tokenizer")
@@ -96,7 +96,7 @@ def train_lora():
 
     # Training loop
     unet.train()
-    for epoch in range():
+    for epoch in range(5):
         total_loss = 0
         progress_bar = tqdm(dataloader, desc=f"Epoch {epoch + 1}/5")
 
@@ -139,8 +139,8 @@ def train_lora():
         print(f"Epoch {epoch + 1} completed - Average Loss: {avg_loss:.4f}")
 
     # Save LoRA weights
-    os.makedirs("./lora_output_cpu_1", exist_ok=True)
-    unet.save_pretrained("./lora_output_cpu_1")
+    os.makedirs("./lora_output_cpu_2", exist_ok=True)
+    unet.save_pretrained("./lora_output_cpu_2")
 
     #unet.save_attn_procs("./lora_output_cpu")
 
@@ -148,7 +148,7 @@ def train_lora():
     # # create a dummy pipeline to use the save helper
     # pipe = StableDiffusionPipeline.from_pretrained(model_id, torch_dtype=torch.float32)
     # pipe.save_lora_weights("lora_output_cpu", unet_lora_layers=lora_state_dict)
-    print("✅ LoRA weights saved to ./lora_output_cpu_1")
+    print("✅ LoRA weights saved to ./lora_output_cpu_2")
 
 
 if __name__ == "__main__":
